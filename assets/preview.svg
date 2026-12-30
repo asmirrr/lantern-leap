@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Lantern Leap — a tiny night-sky game. A little fox stands on a glowing floating lantern under a full moon.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050817"/>
+      <stop offset="0.42" stop-color="#141340"/>
+      <stop offset="0.72" stop-color="#382357"/>
+      <stop offset="1" stop-color="#0d0b26"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff9a68" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#ff7f70" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ff7f70" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd18e" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#ffb277" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ffb277" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moonGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e6"/>
+      <stop offset="0.52" stop-color="#ffe2aa"/>
+      <stop offset="1" stop-color="#f3aa6b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#ffeab9"/>
+      <stop offset="0.5" stop-color="#ffc176"/>
+      <stop offset="1" stop-color="#ff8771"/>
+    </linearGradient>
+    <radialGradient id="bodyGrad" cx="0.5" cy="0.46" r="0.62">
+      <stop offset="0" stop-color="#fff7d6"/>
+      <stop offset="0.42" stop-color="#ffd186"/>
+      <stop offset="0.78" stop-color="#ff9d5d"/>
+      <stop offset="1" stop-color="#d85449"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c3363"/>
+      <stop offset="0.5" stop-color="#3a2148"/>
+      <stop offset="1" stop-color="#231435"/>
+    </linearGradient>
+    <linearGradient id="foxBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf8c"/>
+      <stop offset="0.55" stop-color="#ffa965"/>
+      <stop offset="1" stop-color="#f38a55"/>
+    </linearGradient>
+    <linearGradient id="foxHead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd898"/>
+      <stop offset="0.6" stop-color="#ffad68"/>
+      <stop offset="1" stop-color="#ff9a59"/>
+    </linearGradient>
+    <linearGradient id="earGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2049"/>
+      <stop offset="0.38" stop-color="#6c3658"/>
+      <stop offset="1" stop-color="#ff9a5a"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb265" stop-opacity="0.3"/>
+      <stop offset="0.52" stop-color="#ff9a5e" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#ff9a5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="foxGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd38c" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#ffc078" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffc078" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="0" stop-color="#03040f" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#03040f" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#03040f" stop-opacity="0.62"/>
+    </radialGradient>
+    <linearGradient id="auroraTeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#74e8d6" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#74e8d6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#74e8d6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="auroraViolet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a7cff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#9a7cff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#9a7cff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="moonClip">
+      <circle cx="1022" cy="124" r="66"/>
+    </clipPath>
+    <clipPath id="lanternClip">
+      <path d="M608 404 C588 424 588 462 626 490 C632 496 640 502 648 512 Q690 522 732 512 C740 502 748 496 754 490 C792 462 792 424 772 404 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <ellipse cx="890" cy="494" rx="410" ry="210" fill="url(#warm)"/>
+
+  <!-- aurora -->
+  <path d="M-20 158 C150 98 260 182 420 136 C600 84 720 172 960 122 C1060 102 1150 122 1220 146 L1220 226 C1080 198 980 242 840 218 C640 182 560 238 400 206 C240 176 140 238 -20 250 Z" fill="url(#auroraTeal)"/>
+  <path d="M-20 232 C140 194 300 254 470 218 C640 182 790 250 970 206 C1080 180 1160 196 1220 214 L1220 282 C1080 258 980 302 810 284 C640 264 500 302 340 274 C200 250 100 278 -20 300 Z" fill="url(#auroraViolet)"/>
+
+  <!-- stars -->
+  <g fill="#ffe6b5">
+    <circle cx="42" cy="38" r="1.6" opacity=".7"/>
+    <circle cx="128" cy="72" r="1" opacity=".5"/>
+    <circle cx="212" cy="34" r="1.8" opacity=".8"/>
+    <circle cx="284" cy="104" r="1.1" opacity=".5"/>
+    <circle cx="356" cy="58" r="1.4" opacity=".65"/>
+    <circle cx="458" cy="30" r="1" opacity=".55"/>
+    <circle cx="528" cy="90" r="1.5" opacity=".7"/>
+    <circle cx="616" cy="44" r="1.2" opacity=".5"/>
+    <circle cx="688" cy="112" r="1.8" opacity=".8"/>
+    <circle cx="764" cy="70" r="1" opacity=".5"/>
+    <circle cx="836" cy="42" r="1.4" opacity=".7"/>
+    <circle cx="904" cy="98" r="1.1" opacity=".5"/>
+    <circle cx="1158" cy="52" r="1.7" opacity=".75"/>
+    <circle cx="1128" cy="208" r="1.2" opacity=".55"/>
+    <circle cx="1074" cy="268" r="1.5" opacity=".6"/>
+    <circle cx="1002" cy="308" r="1" opacity=".5"/>
+    <circle cx="596" cy="198" r="1.2" opacity=".55"/>
+    <circle cx="512" cy="256" r="1.7" opacity=".65"/>
+    <circle cx="438" cy="334" r="1" opacity=".45"/>
+    <circle cx="862" cy="244" r="1.3" opacity=".6"/>
+    <circle cx="1156" cy="330" r="1.4" opacity=".5"/>
+  </g>
+  <g fill="#dfe8ff">
+    <circle cx="86" cy="112" r="1.2" opacity=".6"/>
+    <circle cx="180" cy="148" r="1" opacity=".45"/>
+    <circle cx="322" cy="200" r="1.4" opacity=".55"/>
+    <circle cx="470" cy="150" r="1" opacity=".5"/>
+    <circle cx="700" cy="178" r="1.3" opacity=".55"/>
+    <circle cx="944" cy="256" r="1" opacity=".5"/>
+    <circle cx="1100" cy="330" r="1.2" opacity=".5"/>
+    <circle cx="552" cy="334" r="1.1" opacity=".45"/>
+  </g>
+  <g fill="#fff2cf">
+    <path d="M563 108 l2.2 6.2 6.2 2.2 -6.2 2.2 -2.2 6.2 -2.2 -6.2 -6.2 -2.2 6.2 -2.2z" opacity=".75"/>
+    <path d="M1112 124 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8z" opacity=".65"/>
+    <path d="M312 132 l1.5 4.2 4.2 1.5 -4.2 1.5 -1.5 4.2 -1.5 -4.2 -4.2 -1.5 4.2 -1.5z" opacity=".55"/>
+  </g>
+
+  <!-- moon -->
+  <circle cx="1022" cy="124" r="168" fill="url(#moonGlow)"/>
+  <circle cx="1022" cy="124" r="80" fill="none" stroke="#ffe8be" stroke-opacity=".15" stroke-width="1.6"/>
+  <circle cx="1022" cy="124" r="66" fill="url(#moonGrad)"/>
+  <g clip-path="url(#moonClip)" fill="#b46b55" opacity=".18">
+    <circle cx="1002" cy="112" r="15"/>
+    <circle cx="1040" cy="132" r="11"/>
+    <circle cx="1014" cy="152" r="9"/>
+    <circle cx="1046" cy="98" r="6"/>
+    <circle cx="992" cy="142" r="5"/>
+    <circle cx="1028" cy="108" r="4"/>
+  </g>
+
+  <!-- cloud sea -->
+  <path d="M0 482 C95 458 176 502 272 482 C372 460 432 504 534 486 C624 470 684 500 778 484 C880 466 958 506 1054 486 C1118 472 1166 482 1200 490 L1200 630 L0 630 Z" fill="#4b3370" opacity=".55"/>
+  <path d="M0 514 C110 486 200 532 318 510 C436 488 512 534 632 514 C756 494 838 536 956 514 C1050 498 1128 520 1200 510 L1200 630 L0 630 Z" fill="#281e54" opacity=".9"/>
+  <path d="M0 552 C118 520 224 566 354 542 C482 518 572 560 698 542 C824 522 920 562 1044 542 C1128 528 1172 542 1200 548 L1200 630 L0 630 Z" fill="#100d2e"/>
+  <path d="M0 590 C120 566 230 596 360 578 C490 560 590 596 720 580 C850 564 960 592 1080 576 C1134 568 1174 576 1200 580 L1200 630 L0 630 Z" fill="#070818" opacity=".72"/>
+
+  <!-- second lantern -->
+  <g>
+    <circle cx="952" cy="476" r="132" fill="url(#lanternGlow)"/>
+    <path d="M905 410 C895 421 895 443 918 462 C922 466 927 470 932 477 Q952 482 972 477 C977 470 982 466 986 462 C1009 443 1009 421 999 410 Z" fill="url(#bodyGrad)"/>
+    <g fill="none" stroke="#7a3230" stroke-opacity=".22" stroke-width="1.5">
+      <path d="M926 410 C916 430 918 452 936 474"/>
+      <path d="M978 410 C988 430 986 452 968 474"/>
+      <path d="M952 410 L952 477"/>
+    </g>
+    <rect x="879" y="398" width="146" height="15" rx="7.5" fill="url(#rim)"/>
+    <rect x="888" y="400" width="128" height="2.4" rx="1.2" fill="#ffe2b0" opacity=".4"/>
+    <rect x="934" y="476" width="36" height="8" rx="3.5" fill="#4a2849"/>
+    <line x1="952" y1="484" x2="952" y2="506" stroke="#5a3048" stroke-opacity=".82" stroke-width="2"/>
+    <circle cx="952" cy="507" r="4" fill="#ffd587"/>
+    <g stroke="#f27b5f" stroke-width="2.1" stroke-linecap="round">
+      <line x1="950" y1="512" x2="946" y2="526"/>
+      <line x1="952" y1="512" x2="952" y2="528"/>
+      <line x1="954" y1="512" x2="958" y2="526"/>
+    </g>
+    <path d="M952 356 l3 8.2 8.2 3 -8.2 3 -3 8.2 -3 -8.2 -8.2 -3 8.2 -3z" fill="#fff0c2" opacity=".8"/>
+  </g>
+
+  <!-- fox's lantern -->
+  <g>
+    <circle cx="690" cy="478" r="176" fill="url(#lanternGlow)"/>
+    <path d="M608 404 C588 424 588 462 626 490 C632 496 640 502 648 512 Q690 522 732 512 C740 502 748 496 754 490 C792 462 792 424 772 404 Z" fill="url(#bodyGrad)"/>
+    <g clip-path="url(#lanternClip)">
+      <circle cx="690" cy="470" r="84" fill="#fff7d9" opacity=".42"/>
+      <g fill="none" stroke="#7a3230" stroke-opacity=".22" stroke-width="1.7">
+        <path d="M645 404 C626 432 630 466 651 506"/>
+        <path d="M666 404 C657 438 658 474 670 514"/>
+        <path d="M690 404 L690 518"/>
+        <path d="M714 404 C723 438 722 474 710 514"/>
+        <path d="M735 404 C754 432 750 466 729 506"/>
+      </g>
+      <g fill="none" stroke="#7a3230" stroke-opacity=".12" stroke-width="1.5">
+        <path d="M598 444 Q690 460 782 444"/>
+        <path d="M600 476 Q690 496 780 476"/>
+      </g>
+    </g>
+    <rect x="597" y="389" width="186" height="17" rx="8.5" fill="url(#rim)"/>
+    <rect x="608" y="391.5" width="164" height="2.6" rx="1.3" fill="#ffe2b0" opacity=".46"/>
+    <rect x="666" y="510" width="48" height="9" rx="4" fill="#4a2849"/>
+    <line x1="690" y1="519" x2="690" y2="544" stroke="#5a3048" stroke-opacity=".82" stroke-width="2"/>
+    <circle cx="690" cy="545" r="4.6" fill="#ffd587"/>
+    <g stroke="#f27b5f" stroke-width="2.4" stroke-linecap="round">
+      <line x1="688" y1="551" x2="682" y2="568"/>
+      <line x1="690" y1="551" x2="690" y2="571"/>
+      <line x1="692" y1="551" x2="698" y2="568"/>
+    </g>
+  </g>
+
+  <!-- lumi the fox -->
+  <g>
+    <circle cx="696" cy="344" r="108" fill="url(#foxGlow)"/>
+    <ellipse cx="692" cy="388" rx="31" ry="7" fill="#170d2d" opacity=".36"/>
+
+    <!-- tail -->
+    <path d="M680 371 Q646 383 645 348" fill="none" stroke="#3a2049" stroke-width="22" stroke-linecap="round"/>
+    <path d="M680 371 Q646 383 645 348" fill="none" stroke="#ff9a5c" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="645" cy="348" rx="11" ry="9" fill="#fff0d4" stroke="#3a2049" stroke-width="3" transform="rotate(-28 645 348)"/>
+
+    <!-- scarf tails -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M678 357 C654 353 634 341 612 347" stroke="#3a2049" stroke-width="12"/>
+      <path d="M678 357 C654 353 634 341 612 347" stroke="#ff6c6b" stroke-width="8"/>
+      <path d="M679 362 C657 372 637 378 618 378" stroke="#3a2049" stroke-width="11"/>
+      <path d="M679 362 C657 372 637 378 618 378" stroke="#ff7b72" stroke-width="7"/>
+    </g>
+
+    <!-- paws -->
+    <ellipse cx="678" cy="388" rx="9.5" ry="5.5" fill="#3a2049"/>
+    <ellipse cx="700" cy="386" rx="9.5" ry="5.5" fill="#3a2049"/>
+
+    <!-- body -->
+    <ellipse cx="691" cy="367" rx="20" ry="23" fill="url(#foxBody)" stroke="#3a2049" stroke-width="3"/>
+    <ellipse cx="697" cy="369" rx="11.5" ry="15" fill="#fff1d4" opacity=".96"/>
+
+    <!-- scarf band -->
+    <path d="M679 357 Q692 366 709 356" fill="none" stroke="#3a2049" stroke-width="12" stroke-linecap="round"/>
+    <path d="M679 357 Q692 366 709 356" fill="none" stroke="#ff6c6b" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- ears -->
+    <path d="M674 331 Q668 314 670 304 Q684 309 692 322 Z" fill="url(#earGrad)" stroke="#3a2049" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M700 322 Q714 306 720 304 Q722 318 718 331 Z" fill="url(#earGrad)" stroke="#3a2049" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M677 326 L675 313 L685 321 Z" fill="#ffdab4" opacity=".86"/>
+    <path d="M705 321 L714 311 L715 323 Z" fill="#ffdab4" opacity=".86"/>
+
+    <!-- head -->
+    <circle cx="694" cy="337" r="24" fill="url(#foxHead)" stroke="#3a2049" stroke-width="3"/>
+    <ellipse cx="706" cy="346" rx="14" ry="10.5" fill="#fff3da"/>
+    <ellipse cx="680" cy="345" rx="5.5" ry="3.8" fill="#ff7e73" opacity=".28"/>
+    <ellipse cx="721" cy="348" rx="3.8" ry="2.8" fill="#ff7e73" opacity=".28"/>
+    <!-- eyes -->
+    <circle cx="691" cy="337" r="3.3" fill="#2a1638"/>
+    <circle cx="705" cy="337" r="3.3" fill="#2a1638"/>
+    <circle cx="692" cy="335.8" r="1.1" fill="#fff9ea"/>
+    <circle cx="706" cy="335.8" r="1.1" fill="#fff9ea"/>
+    <!-- nose + smile -->
+    <ellipse cx="714" cy="344" rx="3.1" ry="2.5" fill="#3a2049"/>
+    <path d="M714 347 Q711 351 708 348" fill="none" stroke="#3a2049" stroke-opacity=".6" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+
+  <!-- left copy -->
+  <g font-family="'Outfit', 'Segoe UI', Helvetica, Arial, sans-serif">
+    <g fill="#ffcb7d">
+      <path d="M84 126 l2 5.2 5.2 2 -5.2 2 -2 5.2 -2 -5.2 -5.2 -2 5.2 -2z"/>
+      <text x="102" y="138" font-size="14.5" font-weight="600" letter-spacing="3.1">A TINY NIGHT-SKY GAME</text>
+    </g>
+    <text x="72" y="272" font-family="Georgia, 'Times New Roman', serif" font-size="128" font-weight="700" letter-spacing="-4" fill="#fff5e2">Lantern</text>
+    <text x="142" y="386" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-style="italic" font-weight="700" fill="url(#gold)">Leap</text>
+    <text x="76" y="442" font-size="21.5" fill="#fff2dc" fill-opacity=".74">Hold to gather starlight. Release to soar.</text>
+    <rect x="76" y="470" width="378" height="46" rx="23" fill="#ffffff" fill-opacity=".055" stroke="#ffebcc" stroke-opacity=".18"/>
+    <text x="265" y="499" text-anchor="middle" font-size="15.5" font-weight="600" letter-spacing=".7" fill="#ffe7b3">Hold  ·  Release  ·  Land near the middle</text>
+    <text x="76" y="590" font-size="14.5" letter-spacing=".6" fill="#fff2dc" fill-opacity=".42">asmirrr.github.io/lantern-leap</text>
+  </g>
+
+  <!-- vignette -->
+  <rect width="1200" height="630" fill="url(#vignette)"/>
+</svg>
