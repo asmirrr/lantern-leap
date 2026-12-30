@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lantern Leap — a tiny night-sky game</title>
+  <meta name="description" content="Hold to gather starlight, release to soar, and leap from lantern to lantern across the night sky.">
+  <meta name="theme-color" content="#070a1c">
+  <meta property="og:title" content="Lantern Leap">
+  <meta property="og:description" content="A tiny night-sky jumping game. Hold to charge, release to leap, land on the next lantern.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://asmirrr.github.io/lantern-leap/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..800&family=Outfit:wght@300..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="start">
+  <main class="stage" id="stage">
+    <canvas id="game" role="img" aria-label="Lantern Leap: a little fox leaps across glowing floating lanterns in a night sky."></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="hud" id="hud">
+      <div class="brand" aria-label="Lantern Leap">
+        <svg class="brand-mark" viewBox="0 0 24 28" aria-hidden="true">
+          <defs>
+            <radialGradient id="brandGlow" cx="50%" cy="58%" r="58%">
+              <stop offset="0" stop-color="#fff3c7"/>
+              <stop offset=".55" stop-color="#ffb765"/>
+              <stop offset="1" stop-color="#e85d52"/>
+            </radialGradient>
+          </defs>
+          <path d="M5 6.5h14" stroke="#ffd79b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M5.8 8.6C3 11.6 3 17.4 5.8 20.4h12.4C21 17.4 21 11.6 18.2 8.6H5.8Z" fill="url(#brandGlow)"/>
+          <path d="M9 20.5h6l-1 3h-4z" fill="#ffd79b"/>
+          <path d="M12 23.5v3.2" stroke="#ffd79b" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Lantern Leap</span>
+      </div>
+
+      <div class="score-cluster" aria-live="polite">
+        <div class="score-box">
+          <span class="score-label">Score</span>
+          <span id="score">0</span>
+        </div>
+        <div class="streak" id="streak" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5c.5 4.3 2.8 6.6 7.1 7.1-4.3.5-6.6 2.8-7.1 7.1-.5-4.3-2.8-6.6-7.1-7.1C7.2 8.1 9.5 5.8 10 1.5Z" fill="currentColor"/></svg>
+          <span id="streakText">Perfect ×2</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="best-chip" aria-label="Personal best">
+          <span>Best</span>
+          <strong id="hudBest">0</strong>
+        </div>
+        <button class="icon-button" id="soundButton" type="button" aria-label="Mute sound" aria-pressed="true">
+          <svg class="icon icon-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4Z" fill="currentColor"/>
+            <path d="M15.4 9a4.4 4.4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon icon-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4Z" fill="currentColor"/>
+            <path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="overlay overlay-start" id="startScreen" aria-labelledby="gameTitle">
+      <div class="start-card">
+        <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> A tiny night-sky game</p>
+        <h1 id="gameTitle">
+          <span class="title-line">Lantern</span>
+          <em class="title-line title-em">Leap</em>
+        </h1>
+        <p class="lede">Hold to gather starlight. Release to soar. Land on the next lantern.</p>
+
+        <ol class="steps" aria-label="How to play">
+          <li>
+            <span class="step-num">1</span>
+            <span class="step-copy"><strong>Hold</strong><span>Charge your jump</span></span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span class="step-copy"><strong>Release</strong><span>Take to the sky</span></span>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span class="step-copy"><strong>Land</strong><span>Aim for the middle</span></span>
+          </li>
+        </ol>
+
+        <div class="start-actions">
+          <button class="primary-button" id="startButton" type="button">
+            <span>Start leaping</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="key-hint">or press <kbd>Space</kbd></span>
+        </div>
+        <p class="start-best" id="startBest">No leaps yet — the sky is yours.</p>
+      </div>
+    </section>
+
+    <section class="overlay overlay-over" id="overScreen" hidden aria-labelledby="overTitle">
+      <div class="over-card">
+        <p class="eyebrow">The lanterns flicker…</p>
+        <h2 id="overTitle">Nice leap!</h2>
+
+        <div class="result-score">
+          <span class="score-label">Score</span>
+          <strong id="finalScore">0</strong>
+          <span class="result-note" id="resultNote" hidden>New personal best</span>
+        </div>
+
+        <div class="result-grid">
+          <div><span>Lanterns lit</span><strong id="finalLanterns">0</strong></div>
+          <div><span>Best streak</span><strong id="finalStreak">—</strong></div>
+          <div><span>Personal best</span><strong id="finalBest">0</strong></div>
+        </div>
+
+        <button class="primary-button" id="retryButton" type="button">
+          <span>Leap again</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 10a5.8 5.8 0 1 1-1.7-4.1M15.8 3.8v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="key-hint over-hint">or press <kbd>Space</kbd></span>
+      </div>
+    </section>
+
+    <div class="play-hint" id="playHint" aria-hidden="true">
+      <svg class="mouse-icon" viewBox="0 0 16 22" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="20" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>Hold to charge</span>
+      <i aria-hidden="true"></i>
+      <span>Release to leap</span>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <noscript>
+    <p class="noscript">Lantern Leap needs JavaScript to draw the night sky. Turn it on and refresh.</p>
+  </noscript>
+  <script src="game.js"></script>
+</body>
+</html>
