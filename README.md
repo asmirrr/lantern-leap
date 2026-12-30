@@ -43,7 +43,11 @@ Then open <http://localhost:3002>.
 ```text
 index.html          Start screen, HUD, game-over card
 style.css           Responsive glass UI, typography, animations
-game.js             Game loop, physics, level generator, rendering, audio
+js/
+  core.js           Constants, DOM refs, view, sound, saved best, state
+  game.js           Physics, level generator, effects, game flow
+  scene.js          Background and world drawing
+  main.js           Update loop, input, boot
 assets/
   favicon.svg
   preview.svg       README cover art
